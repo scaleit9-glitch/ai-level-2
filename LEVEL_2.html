@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level 2 — Marketing | AI Wealth Group</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;
+  --white:#12121a;
+  --purple:#7C6FF7;
+  --purple-light:rgba(124,111,247,0.12);
+  --purple-mid:#a78bfa;
+  --teal:#1D9E75;
+  --teal-light:rgba(29,158,117,0.12);
+  --amber:#BA7517;
+  --amber-light:rgba(186,117,23,0.12);
+  --red:#E24B4A;
+  --red-light:rgba(226,75,74,0.12);
+  --blue:#378ADD;
+  --blue-light:rgba(55,138,221,0.12);
+  --green:#639922;
+  --green-light:rgba(99,153,34,0.12);
+  --coral:#D85A30;
+  --coral-light:rgba(216,90,48,0.12);
+  --gray-dark:#e8e8ef;
+  --gray-mid:#8888a0;
+  --gray-light:#1e1e2e;
+  --gray-bg:#12121a;
+  --border:0.5px solid var(--gray-light);
+  --r-md:8px;
+  --r-lg:12px;
+}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--gray-dark);line-height:1.6;padding:0}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+
+/* ── Text safety ── */
+.p14,.p13,.p12,.tool-text,.tip-text,.info-text,.step-desc,.prompt-text,.bridge-sub{word-break:break-word;overflow-wrap:break-word}
+.lesson-title{word-break:break-word;overflow-wrap:break-word}
+
+/* ── Layout ── */
+.wrap{max-width:780px;margin:0 auto;padding:2rem 1.25rem 3rem}
+.chapter-header{border-left:3px solid var(--purple);padding-left:1rem;margin-bottom:2rem}
+.chapter-label{font-size:11px;font-weight:600;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.chapter-title{font-size:22px;font-weight:600;color:var(--gray-dark);line-height:1.3}
+.chapter-sub{font-size:14px;color:var(--gray-mid);margin-top:5px}
+
+/* ── Tabs ── */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem;padding-bottom:12px;border-bottom:var(--border)}
+.tab{padding:6px 14px;font-size:13px;font-weight:500;border-radius:var(--r-md);border:0.5px solid var(--gray-light);background:transparent;color:var(--gray-mid);cursor:pointer;transition:all .15s;font-family:inherit}
+.tab.on{background:var(--purple-light);color:var(--purple-mid);border-color:#AFA9EC}
+.tab:hover:not(.on){background:var(--gray-bg)}
+.sec{display:none}.sec.on{display:block}
+
+/* ── Cards ── */
+.card{background:var(--white);border:var(--border);border-radius:var(--r-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.ct{font-size:15px;font-weight:600;color:var(--gray-dark);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dp{background:var(--purple)}.dt{background:var(--teal)}.da{background:var(--amber)}
+.dg{background:var(--green)}.dr{background:var(--red)}.db{background:var(--blue)}
+.dc{background:var(--coral)}.dgr{background:var(--gray-mid)}
+
+/* ── Typography ── */
+.p14{font-size:14px;color:var(--gray-dark);line-height:1.65}
+.p13{font-size:13px;color:var(--gray-mid);line-height:1.6}
+.p12{font-size:12px;color:var(--gray-mid);line-height:1.5}
+
+/* ── Grids ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1rem}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem}
+
+/* ── Stat boxes ── */
+.sc{background:var(--gray-bg);border-radius:var(--r-md);padding:.75rem 1rem}
+.sn{font-size:22px;font-weight:600;color:var(--gray-dark)}
+.sl{font-size:12px;color:var(--gray-mid);margin-top:2px}
+
+/* ── Badges ── */
+.bdg{display:inline-block;font-size:11px;padding:2px 8px;border-radius:var(--r-md);font-weight:600;margin:2px}
+.bp{background:var(--purple-light);color:var(--purple-mid)}
+.bt{background:var(--teal-light);color:var(--teal)}
+.ba{background:var(--amber-light);color:var(--amber)}
+.bg{background:var(--green-light);color:var(--green)}
+.br{background:var(--red-light);color:var(--red)}
+.bb{background:var(--blue-light);color:var(--blue)}
+.bc{background:var(--coral-light);color:var(--coral)}
+
+/* ── Step rows ── */
+.step-list{display:flex;flex-direction:column;gap:8px}
+.step-item{display:flex;gap:10px;padding:.5rem 0;border-bottom:0.5px solid var(--gray-light)}
+.step-item:last-child{border-bottom:none}
+.step-num{width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;color:#fff}
+.step-body{flex:1}
+.step-title{font-size:14px;font-weight:600;color:var(--gray-dark);margin-bottom:2px}
+.step-desc{font-size:13px;color:var(--gray-mid);line-height:1.5}
+
+/* ── Tip/warn/info boxes ── */
+.tip-box{background:rgba(55,138,221,0.1);border:0.5px solid rgba(55,138,221,0.25);border-radius:var(--r-md);padding:.7rem 1rem;margin-bottom:.75rem}
+.tip-label{font-size:10px;font-weight:600;color:#60a5fa;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.tip-text{font-size:13px;color:var(--gray-dark);line-height:1.55}
+.warn-box{background:rgba(186,117,23,0.1);border:0.5px solid rgba(186,117,23,0.25);border-radius:var(--r-md);padding:.7rem 1rem;margin-bottom:.75rem}
+.warn-label{font-size:10px;font-weight:600;color:#fbbf24;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.info-box{background:rgba(124,111,247,0.1);border:0.5px solid rgba(124,111,247,0.25);border-radius:var(--r-md);padding:.7rem 1rem;margin-bottom:.75rem}
+.info-label{font-size:10px;font-weight:600;color:#a78bfa;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.info-text{font-size:13px;color:var(--gray-dark);line-height:1.55}
+.success-box{background:rgba(99,153,34,0.1);border:0.5px solid rgba(99,153,34,0.25);border-radius:var(--r-md);padding:.7rem 1rem;margin-bottom:.75rem}
+.success-label{font-size:10px;font-weight:600;color:#4ade80;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+
+/* ── Flow diagram ── */
+.flow{display:flex;align-items:center;gap:4px;margin-bottom:1rem;flex-wrap:wrap}
+.flow-box{background:var(--white);border-radius:var(--r-md);padding:.5rem .8rem;text-align:center;flex:1;min-width:90px}
+.flow-box .fn{font-size:13px;font-weight:600;color:var(--gray-dark)}
+.flow-box .fs{font-size:11px;color:var(--gray-mid);margin-top:2px}
+.flow-arrow{font-size:16px;color:var(--gray-light);flex-shrink:0}
+
+/* ── Learning path ── */
+.lpath{display:flex;gap:4px;align-items:center;margin-bottom:1rem;flex-wrap:wrap;row-gap:8px}
+.lp-box{flex:1;border-radius:var(--r-md);padding:.5rem;text-align:center;border:0.5px solid var(--gray-light)}
+.lp-box.active{background:var(--purple);border-color:var(--purple)}
+.lp-box.done{background:var(--gray-bg)}
+.lp-box.future{background:transparent;opacity:.5}
+.lp-num{font-size:12px;font-weight:600;margin-bottom:2px}
+.lp-box.active .lp-num{color:#fff}
+.lp-box.done .lp-num,.lp-box.future .lp-num{color:var(--gray-mid)}
+.lp-name{font-size:10px}
+.lp-box.active .lp-name{color:rgba(255,255,255,.85)}
+.lp-box.done .lp-name,.lp-box.future .lp-name{color:var(--gray-mid)}
+.lp-arrow{color:var(--gray-light);font-size:14px;flex-shrink:0}
+
+/* ── Lesson overview mini cards ── */
+.lesson-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem}
+.lesson-card{background:var(--white);border:0.5px solid var(--gray-light);border-radius:var(--r-md);padding:.6rem .75rem;position:relative;overflow:hidden}
+.lesson-top{height:2px;border-radius:2px;margin-bottom:.5rem}
+.lesson-num{font-size:10px;font-weight:600;margin-bottom:3px}
+.lesson-title{font-size:12px;font-weight:500;color:var(--gray-dark);line-height:1.3}
+
+/* ── Toggle ── */
+.acc{cursor:pointer}
+.acc-head{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:0.5px solid var(--gray-light)}
+.acc-body{display:none;padding:.65rem 0 .2rem}
+.acc-body.open{display:block}
+.acc-arrow{font-size:12px;color:var(--gray-mid);transition:transform .2s;display:inline-block}
+.acc-arrow.open{transform:rotate(90deg)}
+
+/* ── Metric cards ── */
+.metric-card{background:var(--white);border-radius:var(--r-lg);padding:1rem 1.1rem;border:var(--border);text-align:center}
+.metric-value{font-size:20px;font-weight:600;margin-bottom:4px}
+.metric-name{font-size:13px;font-weight:600;color:var(--gray-dark);margin-bottom:2px}
+.metric-desc{font-size:12px;color:var(--gray-mid);line-height:1.4}
+
+/* ── Hook table ── */
+.hook-table{width:100%;border-collapse:collapse;font-size:13px}
+.hook-table th{background:#1a1a26;color:#e8e8ef;font-weight:600;padding:6px 8px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.hook-table td{padding:6px 8px;border-bottom:0.5px solid var(--gray-light);vertical-align:top}
+.hook-table tr:nth-child(even) td{background:var(--gray-bg)}
+.hook-num{font-weight:600;color:var(--purple-mid);width:30px}
+
+/* ── Script template cards ── */
+.script-card{background:var(--white);border-radius:var(--r-lg);overflow:hidden;border:var(--border)}
+.script-head{padding:.65rem 1rem;font-size:14px;font-weight:600;color:#fff}
+.script-body{padding:.85rem 1rem}
+.script-row{display:flex;gap:8px;padding:.35rem 0;border-bottom:0.5px solid var(--gray-light)}
+.script-row:last-child{border-bottom:none}
+.script-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;width:55px;flex-shrink:0;padding-top:1px}
+.script-text{font-size:13px;color:var(--gray-dark);line-height:1.5}
+
+/* ── Schedule grid ── */
+.sched-card{background:var(--white);border:var(--border);border-radius:var(--r-md);padding:.65rem .75rem;text-align:center}
+.sched-day{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.sched-type{font-size:12px;font-weight:600;color:var(--gray-dark);margin-bottom:2px}
+.sched-desc{font-size:11px;color:var(--gray-mid);line-height:1.4}
+
+/* ── Homework ── */
+.hw-box{background:var(--gray-bg);border:0.5px solid var(--gray-light);border-radius:var(--r-lg);padding:1rem 1.25rem;margin-top:1rem}
+.hw-title{font-size:13px;font-weight:600;color:var(--gray-dark);margin-bottom:8px}
+.hw-item{display:flex;gap:8px;align-items:flex-start;padding:.3rem 0;font-size:13px;color:var(--gray-dark)}
+.hw-cb{width:16px;height:16px;border-radius:3px;border:0.5px solid var(--gray-light);flex-shrink:0;margin-top:1px;cursor:pointer;accent-color:#7C6FF7}
+
+/* ── Divider ── */
+.divider{border:none;border-top:0.5px solid var(--gray-light);margin:1rem 0}
+.section-label{font-size:12px;font-weight:600;color:var(--gray-mid);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+
+/* ── Bridge banner ── */
+.bridge-banner{background:#1a1a26;border:0.5px solid #2a2a3a;border-radius:var(--r-lg);padding:1.25rem 1.5rem;margin-top:1.5rem}
+.bridge-title{font-size:14px;font-weight:600;color:#e8e8ef;margin-bottom:4px}
+.bridge-sub{font-size:13px;color:#B4B2A9;line-height:1.55}
+
+/* ── Prompt cards ── */
+.prompt-card{background:#12121a;border:0.5px solid rgba(55,138,221,0.25);border-radius:var(--r-lg);padding:.85rem 1rem;margin-bottom:.75rem}
+.prompt-title{font-size:11px;font-weight:600;color:#60a5fa;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.prompt-text{font-size:12.5px;color:var(--gray-mid);line-height:1.6;font-family:'DM Mono',monospace;white-space:pre-wrap;word-break:break-word}
+
+@media(max-width:520px){
+  .g2,.g3,.g4,.lesson-grid{grid-template-columns:1fr}
+  .lpath{flex-wrap:wrap}
+  .flow{flex-direction:column;align-items:flex-start}
+  div[style*="grid-template-columns:repeat(7"]{grid-template-columns:repeat(3,1fr) !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- Header -->
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:.5rem">
+  <span style="background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.1);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600;color:#8888a0">AI WEALTH GROUP</span>
+  <span style="font-size:11px;color:var(--gray-light)">·</span>
+  <span style="background:rgba(124,111,247,0.15);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600;color:#a78bfa">LEVEL 2 OF 5</span>
+</div>
+<div class="chapter-header">
+  <div class="chapter-label">Level 2 · AI Wealth Group</div>
+  <div class="chapter-title">Marketing, Setup & Content Creation</div>
+  <div class="chapter-sub">The complete organic growth system — from zero followers to first sale</div>
+</div>
+
+<!-- Learning path -->
+<div class="lpath">
+  <div class="lp-box done"><div class="lp-num">L0</div><div class="lp-name">Foundations</div></div>
+  <div class="lp-arrow">›</div>
+  <div class="lp-box done"><div class="lp-num">L1</div><div class="lp-name">AI Tools</div></div>
+  <div class="lp-arrow">›</div>
+  <div class="lp-box active"><div class="lp-num">L2</div><div class="lp-name">Marketing</div></div>
+  <div class="lp-arrow">›</div>
+  <div class="lp-box future"><div class="lp-num">L3</div><div class="lp-name">Monetization</div></div>
+</div>
+
+<!-- Stats -->
+<div class="g3" style="margin-bottom:1.5rem">
+  <div class="sc"><div class="sn" style="color:var(--purple)">8</div><div class="sl">Lessons in this module</div></div>
+  <div class="sc"><div class="sn" style="color:var(--coral)">3 sec</div><div class="sl">Hook window — all that matters</div></div>
+  <div class="sc"><div class="sn" style="color:var(--green)">0</div><div class="sl">Followers needed to start</div></div>
+</div>
+
+<div class="info-box">
+  <div class="info-label">Level 2 is the bridge</div>
+  <div class="info-text">Level 1 taught you the tools. Level 3 teaches monetization. Level 2 is what connects them — how to get your AI UGC, AI Ads, and AI Influencer content in front of the right audience and make it stick. Master distribution before monetization.</div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab on" onclick="sw('overview',this)">Overview</button>
+  <button class="tab" onclick="sw('algorithm',this)">Algorithm</button>
+  <button class="tab" onclick="sw('niche',this)">Niche & Setup</button>
+  <button class="tab" onclick="sw('structure',this)">Video Structure</button>
+  <button class="tab" onclick="sw('hooks',this)">Viral Hooks</button>
+  <button class="tab" onclick="sw('captions',this)">Captions & SEO</button>
+  <button class="tab" onclick="sw('schedule',this)">Schedule</button>
+  <button class="tab" onclick="sw('analytics',this)">Analytics</button>
+  <button class="tab" onclick="sw('homework',this)">Homework</button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     OVERVIEW
+══════════════════════════════════════════════ -->
+<div id="overview" class="sec on">
+
+  <div class="card">
+    <div class="ct"><span class="dot dp"></span>Module overview — 8 lessons</div>
+    <div class="lesson-grid">
+      <div class="lesson-card"><div class="lesson-top" style="background:var(--purple)"></div><div class="lesson-num" style="color:var(--purple)">2.1</div><div class="lesson-title">Algorithm Deep Dive</div></div>
+      <div class="lesson-card"><div class="lesson-top" style="background:var(--blue)"></div><div class="lesson-num" style="color:var(--blue)">2.2</div><div class="lesson-title">Niche Identity & Setup</div></div>
+      <div class="lesson-card"><div class="lesson-top" style="background:var(--teal)"></div><div class="lesson-num" style="color:var(--teal)">2.3</div><div class="lesson-title">US Phone Setup</div></div>
+      <div class="lesson-card"><div class="lesson-top" style="background:var(--coral)"></div><div class="lesson-num" style="color:var(--coral)">2.4</div><div class="lesson-title">Video Structure</div></div>
+      <div class="lesson-card"><div class="lesson-top" style="background:var(--red)"></div><div class="lesson-num" style="color:var(--red)">2.5</div><div class="lesson-title">Viral Hooks (20 Formulas)</div></div>
+      <div class="lesson-card"><div class="lesson-top" style="background:var(--amber)"></div><div class="lesson-num" style="color:var(--amber)">2.6</div><div class="lesson-title">Captions & TikTok SEO</div></div>
+      <div class="lesson-card"><div class="lesson-top" style="background:var(--green)"></div><div class="lesson-num" style="color:var(--green)">2.7</div><div class="lesson-title">Schedule & Batch System</div></div>
+      <div class="lesson-card"><div class="lesson-top" style="background:var(--gray-mid)"></div><div class="lesson-num" style="color:var(--gray-mid)">2.8</div><div class="lesson-title">Analytics & Iteration</div></div>
+    </div>
+  </div>
+
+  <p class="section-label">The distribution pipeline — Level 1 tools → Level 2 system → audience</p>
+  <div class="flow" style="margin-bottom:1.5rem">
+    <div class="flow-box" style="border:0.5px solid var(--purple)"><div class="fn" style="color:var(--purple)">AI Content</div><div class="fs">UGC · Ads · Influencer</div></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-box" style="border:0.5px solid var(--blue)"><div class="fn" style="color:var(--blue)">Hook & Structure</div><div class="fs">Stop the scroll</div></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-box" style="border:0.5px solid var(--coral)"><div class="fn" style="color:var(--coral)">Caption & SEO</div><div class="fs">Get discovered</div></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-box" style="border:0.5px solid var(--teal)"><div class="fn" style="color:var(--teal)">Schedule & Post</div><div class="fs">Consistency = reach</div></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-box" style="border:0.5px solid var(--green)"><div class="fn" style="color:var(--green)">Analyse & Iterate</div><div class="fs">Double down on winners</div></div>
+  </div>
+
+  <div class="warn-box">
+    <div class="warn-label">The #1 rule that overrides everything</div>
+    <div class="tip-text">Consistency. The perfect hook means nothing if you post once a week. The algorithm rewards accounts that show up every single day. Commit to a daily posting schedule for minimum 21 days before evaluating results. No exceptions.</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     2.1 ALGORITHM
+══════════════════════════════════════════════ -->
+<div id="algorithm" class="sec">
+
+  <div class="card">
+    <div class="ct"><span class="dot dp"></span>Lesson 2.1 — How the Algorithm Really Works</div>
+    <p class="p14" style="margin-bottom:12px">The algorithm does NOT care about your follower count. It cares about behaviour signals. A new account with a great hook beats 100k followers with a weak one.</p>
+  </div>
+
+  <p class="section-label">What the algorithm measures</p>
+  <div class="g4" style="margin-bottom:1rem">
+    <div class="metric-card">
+      <div class="metric-value" style="color:var(--coral)">3s</div>
+      <div class="metric-name">3-Second Retention</div>
+      <div class="metric-desc">% who stay past 3 seconds. Most critical signal.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="color:var(--teal)">⏱</div>
+      <div class="metric-name">Watch Time Completion</div>
+      <div class="metric-desc">% who watch full video. Algorithm pushes forward.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="color:var(--purple)">↗</div>
+      <div class="metric-name">Shares & Saves</div>
+      <div class="metric-desc">User sends or bookmarks. Highest quality signal.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-value" style="color:var(--blue)">💬</div>
+      <div class="metric-name">Comment Velocity</div>
+      <div class="metric-desc">Comments in first hour. Boosts distribution.</div>
+    </div>
+  </div>
+
+  <p class="section-label">How a video gets pushed — the distribution ladder</p>
+  <div class="flow" style="margin-bottom:1.5rem">
+    <div class="flow-box" style="border:0.5px solid var(--gray-light)"><div class="fn">Post video</div><div class="fs">Shown to small initial batch</div></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-box" style="border:0.5px solid var(--amber)"><div class="fn" style="color:var(--amber)">Strong hook</div><div class="fs">Retention >60% — positive signal</div></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-box" style="border:0.5px solid var(--teal)"><div class="fn" style="color:var(--teal)">2nd wave push</div><div class="fs">Larger audience batch released</div></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-box" style="border:0.5px solid var(--blue)"><div class="fn" style="color:var(--blue)">Shares & saves</div><div class="fs">Content spreads beyond followers</div></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-box" style="border:0.5px solid var(--purple)"><div class="fn" style="color:var(--purple)">FYP Viral</div><div class="fs">Millions of impressions</div></div>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-label">Key insight</div>
+    <div class="tip-text">The algorithm does NOT care about your follower count. It cares about behaviour signals. A brand new account with a great hook beats a 100k-follower account with a weak one. This is why AI content works — the quality of the content is what matters, not who made it.</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     2.2 NICHE IDENTITY & SETUP
+══════════════════════════════════════════════ -->
+<div id="niche" class="sec">
+
+  <div class="card">
+    <div class="ct"><span class="dot db"></span>Lesson 2.2 — Niche Identity & Account Setup</div>
+    <p class="p14">Your niche identity is the foundation of everything — it determines what you post, who follows you, and how you make money.</p>
+  </div>
+
+  <p class="section-label">The niche identity formula</p>
+  <div class="flow" style="margin-bottom:1.5rem">
+    <div class="flow-box" style="border:0.5px solid var(--blue)"><div class="fn" style="color:var(--blue)">WHO you are</div><div class="fs">e.g. AI creator</div></div>
+    <div class="flow-arrow">+</div>
+    <div class="flow-box" style="border:0.5px solid var(--coral)"><div class="fn" style="color:var(--coral)">FOR WHOM</div><div class="fs">e.g. beginners</div></div>
+    <div class="flow-arrow">+</div>
+    <div class="flow-box" style="border:0.5px solid var(--teal)"><div class="fn" style="color:var(--teal)">WHAT you give</div><div class="fs">e.g. income systems</div></div>
+    <div class="flow-arrow">=</div>
+    <div class="flow-box" style="border:0.5px solid var(--purple);background:var(--purple-light)"><div class="fn" style="color:var(--purple-mid)">YOUR NICHE</div><div class="fs">"AI income coach for 0-audience beginners"</div></div>
+  </div>
+
+  <p class="section-label">Top niches by content type</p>
+  <div class="g3" style="margin-bottom:1rem">
+    <div class="card" style="border-color:var(--coral);margin-bottom:0">
+      <div class="ct"><span class="dot dc"></span>AI UGC</div>
+      <p class="p13" style="margin-bottom:8px">Create content for brands — they pay you per video</p>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.35rem .6rem"><span class="p12">Skincare & beauty brands</span></div>
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.35rem .6rem"><span class="p12">SaaS & apps</span></div>
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.35rem .6rem"><span class="p12">Food & supplements</span></div>
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.35rem .6rem"><span class="p12">E-learning platforms</span></div>
+      </div>
+    </div>
+    <div class="card" style="border-color:var(--amber);margin-bottom:0">
+      <div class="ct"><span class="dot da"></span>AI Ads</div>
+      <p class="p13" style="margin-bottom:8px">Create product videos that sell — for your own affiliate offers or clients</p>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.35rem .6rem"><span class="p12">Beauty & skincare products</span></div>
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.35rem .6rem"><span class="p12">Home & living</span></div>
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.35rem .6rem"><span class="p12">Health & wellness</span></div>
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.35rem .6rem"><span class="p12">Kitchen gadgets & pet products</span></div>
+      </div>
+    </div>
+    <div class="card" style="border-color:var(--purple);margin-bottom:0">
+      <div class="ct"><span class="dot dp"></span>AI Influencer</div>
+      <p class="p13" style="margin-bottom:8px">Build a faceless AI persona that grows an audience in a niche</p>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.35rem .6rem"><span class="p12">Fitness & wellness</span></div>
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.35rem .6rem"><span class="p12">Personal finance & side hustles</span></div>
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.35rem .6rem"><span class="p12">AI & tech explainers</span></div>
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.35rem .6rem"><span class="p12">Motivation & lifestyle</span></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="card">
+    <div class="ct"><span class="dot dt"></span>Lesson 2.3 — US Phone Setup</div>
+    <p class="p14" style="margin-bottom:8px">TikTok and Instagram push your content to audiences that match your phone's region, Apple ID country, and the language you speak on video. Set up correctly = US audience. Skip this = local audience only.</p>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-label">Who needs this</div>
+    <div class="tip-text">If you're targeting a US audience from outside the US, complete every step below before creating your social media accounts. If you're already US-based, skip to Lesson 2.4.</div>
+  </div>
+
+  <p class="section-label">Step 1 — New phone setup (do this first)</p>
+  <div class="g2" style="margin-bottom:1rem">
+    <div class="card" style="margin-bottom:0">
+      <div class="step-list">
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">1</div><div class="step-body"><div class="step-title">Language</div><div class="step-desc">Select English (United States)</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">2</div><div class="step-body"><div class="step-title">Region</div><div class="step-desc">Select United States</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">3</div><div class="step-body"><div class="step-title">Setup Method</div><div class="step-desc">Set Up Manually</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">4</div><div class="step-body"><div class="step-title">WiFi</div><div class="step-desc">Connect to your WiFi network</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">5</div><div class="step-body"><div class="step-title">Data & Privacy</div><div class="step-desc">Tap Continue</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">6</div><div class="step-body"><div class="step-title">Face ID</div><div class="step-desc">Set Up Later</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">7</div><div class="step-body"><div class="step-title">Passcode</div><div class="step-desc">Create any password you want</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">8</div><div class="step-body"><div class="step-title">Apps & Data</div><div class="step-desc">Don't Transfer Apps & Data</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">9</div><div class="step-body"><div class="step-title">Apple ID</div><div class="step-desc">Tap 'Forgot Password or Don't Have Apple ID'</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">10</div><div class="step-body"><div class="step-title">Create Apple ID</div><div class="step-desc">Tap 'Create New Apple ID'</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">11</div><div class="step-body"><div class="step-title">Name & Birthday</div><div class="step-desc">Use a FAKE American name + random date (must be 18+)</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">12</div><div class="step-body"><div class="step-title">Email</div><div class="step-desc">Choose 'Create Apple Email Address'</div></div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div class="step-list">
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">13</div><div class="step-body"><div class="step-title">Password</div><div class="step-desc">Create your Apple ID password</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">14</div><div class="step-body"><div class="step-title">Phone Number</div><div class="step-desc">Go to bestrandoms.com/random-address — pick any US state</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">15</div><div class="step-body"><div class="step-title">Verify Code</div><div class="step-desc">Skip — tap NEXT in top right corner</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">16</div><div class="step-body"><div class="step-title">Terms</div><div class="step-desc">Agree to Terms and Conditions</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">17</div><div class="step-body"><div class="step-title">Updates</div><div class="step-desc">Tap Continue</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">18</div><div class="step-body"><div class="step-title">Location</div><div class="step-desc">DISABLE Location Services</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">19</div><div class="step-body"><div class="step-title">Apple Pay</div><div class="step-desc">Set Up Later</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">20</div><div class="step-body"><div class="step-title">iCloud Keychain</div><div class="step-desc">Set Up Later</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">21</div><div class="step-body"><div class="step-title">Siri</div><div class="step-desc">Set Up Later</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">22</div><div class="step-body"><div class="step-title">Screen Time</div><div class="step-desc">Set Up Later</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">23</div><div class="step-body"><div class="step-title">Analytics</div><div class="step-desc">Don't Share</div></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--teal)">24</div><div class="step-body"><div class="step-title">Appearance</div><div class="step-desc">Your preference</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label">Step 2 — Change settings immediately</p>
+  <div class="card" style="margin-bottom:1rem">
+    <div class="step-list">
+      <div class="step-item"><div class="step-num" style="background:var(--amber)">1</div><div class="step-body"><div class="step-title">Flight Mode</div><div class="step-desc">Turn ON flight mode immediately after completing the phone setup above.</div></div></div>
+      <div class="step-item"><div class="step-num" style="background:var(--amber)">2</div><div class="step-body"><div class="step-title">Location Privacy</div><div class="step-desc">Go to Settings > Privacy & Security — Turn OFF every location tracking toggle.</div></div></div>
+      <div class="step-item"><div class="step-num" style="background:var(--amber)">3</div><div class="step-body"><div class="step-title">Location Services</div><div class="step-desc">Settings > Privacy & Security > Location Services > set to NEVER for all apps.</div></div></div>
+      <div class="step-item"><div class="step-num" style="background:var(--amber)">4</div><div class="step-body"><div class="step-title">VPN (Optional)</div><div class="step-desc">For extra security, use a US-based VPN (NordVPN or ProtonVPN free tier) when setting up social media accounts.</div></div></div>
+      <div class="step-item"><div class="step-num" style="background:var(--amber)">5</div><div class="step-body"><div class="step-title">App Store Billing</div><div class="step-desc">When prompted for billing info in the App Store, use the ADDRESS shown on bestrandoms.com. This ensures your account is fully US-registered.</div></div></div>
+      <div class="step-item"><div class="step-num" style="background:var(--amber)">6</div><div class="step-body"><div class="step-title">Algorithm & Language</div><div class="step-desc">The algorithm detects the language you speak in your videos. Speak clearly in American English on every video. This is as important as the phone region setup.</div></div></div>
+    </div>
+  </div>
+
+  <div class="warn-box" style="background:rgba(226,75,74,0.1);border-color:rgba(226,75,74,0.3)">
+    <div class="warn-label" style="color:var(--red)">The #1 rule that overrides everything else: consistency</div>
+    <div class="tip-text">The perfect hook means nothing if you post once a week. The algorithm rewards accounts that show up every single day. One video going viral means nothing if you disappeared after. Consistency builds algorithmic trust — and trust = reach. Commit to a daily posting schedule for minimum 21 days before evaluating results. No exceptions.</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     2.4 VIDEO STRUCTURE
+══════════════════════════════════════════════ -->
+<div id="structure" class="sec">
+
+  <div class="card">
+    <div class="ct"><span class="dot dc"></span>Lesson 2.4 — The Video Structure That Converts</div>
+    <p class="p14">Every high-performing short-form video follows the same 4-part framework. This works for all three content types — AI UGC, AI Ads, and AI Influencer.</p>
+  </div>
+
+  <p class="section-label">The 4-part framework</p>
+  <div class="g2" style="margin-bottom:1rem">
+    <div class="card" style="border-color:var(--coral);margin-bottom:0;padding:.85rem">
+      <div style="font-size:13px;font-weight:600;color:var(--coral);margin-bottom:6px">HOOK · 0–3 sec</div>
+      <div class="p13" style="margin-bottom:3px">· Stop the scroll — this is the ONLY job</div>
+      <div class="p13" style="margin-bottom:3px">· Visual shock, bold claim, or curiosity gap</div>
+      <div class="p13" style="margin-bottom:3px">· No intro, no 'hey guys', no context</div>
+      <div class="p13" style="margin-bottom:3px">· Text on screen + strong first word spoken</div>
+      <div class="p13">· Test: would YOU stop scrolling for this?</div>
+    </div>
+    <div class="card" style="border-color:var(--blue);margin-bottom:0;padding:.85rem">
+      <div style="font-size:13px;font-weight:600;color:var(--blue);margin-bottom:6px">PROBLEM & PROMISE · 3–8 sec</div>
+      <div class="p13" style="margin-bottom:3px">· State what the viewer gains from watching</div>
+      <div class="p13" style="margin-bottom:3px">· Acknowledge their pain or current struggle</div>
+      <div class="p13" style="margin-bottom:3px">· "I was in your position 3 months ago..."</div>
+      <div class="p13" style="margin-bottom:3px">· Bridge: show them the transformation</div>
+      <div class="p13">· Make them feel understood in 5 seconds</div>
+    </div>
+    <div class="card" style="border-color:var(--teal);margin-bottom:0;padding:.85rem">
+      <div style="font-size:13px;font-weight:600;color:var(--teal);margin-bottom:6px">VALUE DELIVERY · 8–45 sec</div>
+      <div class="p13" style="margin-bottom:3px">· Step-by-step, transformation, or reveal</div>
+      <div class="p13" style="margin-bottom:3px">· Fast cuts — new frame every 1–2 seconds</div>
+      <div class="p13" style="margin-bottom:3px">· On-screen text reinforces spoken words</div>
+      <div class="p13" style="margin-bottom:3px">· Show, don't just tell — demo the tool</div>
+      <div class="p13">· Keep energy high — no dead air</div>
+    </div>
+    <div class="card" style="border-color:var(--purple);margin-bottom:0;padding:.85rem">
+      <div style="font-size:13px;font-weight:600;color:var(--purple-mid);margin-bottom:6px">CTA · Last 3–5 sec</div>
+      <div class="p13" style="margin-bottom:3px">· ONE action only — never four CTAs</div>
+      <div class="p13" style="margin-bottom:3px">· "Follow for part 2"</div>
+      <div class="p13" style="margin-bottom:3px">· "Comment X and I send you the guide"</div>
+      <div class="p13" style="margin-bottom:3px">· "Link in bio for the full checklist"</div>
+      <div class="p13">· Make it feel like a natural next step</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <p class="section-label">Script templates by content type</p>
+
+  <div class="g3" style="margin-bottom:1rem">
+    <div class="script-card">
+      <div class="script-head" style="background:var(--coral)">AI UGC</div>
+      <div class="script-body">
+        <div class="script-row"><div class="script-label" style="color:var(--coral)">HOOK</div><div class="script-text">Brand just paid me €[X] for a 30-second AI video</div></div>
+        <div class="script-row"><div class="script-label" style="color:var(--coral)">PROBLEM</div><div class="script-text">Most brands can't afford real UGC creators</div></div>
+        <div class="script-row"><div class="script-label" style="color:var(--coral)">VALUE</div><div class="script-text">Here's exactly how I made it using Higgsfield + ChatGPT...</div></div>
+        <div class="script-row"><div class="script-label" style="color:var(--coral)">CTA</div><div class="script-text">Follow — I'm posting the full workflow tomorrow</div></div>
+      </div>
+    </div>
+    <div class="script-card">
+      <div class="script-head" style="background:var(--amber)">AI Ads</div>
+      <div class="script-body">
+        <div class="script-row"><div class="script-label" style="color:var(--amber)">HOOK</div><div class="script-text">Show product doing something surprising</div></div>
+        <div class="script-row"><div class="script-label" style="color:var(--amber)">PROBLEM</div><div class="script-text">Struggling to find products that actually work?</div></div>
+        <div class="script-row"><div class="script-label" style="color:var(--amber)">VALUE</div><div class="script-text">Here's exactly how I picked this — step by step demo...</div></div>
+        <div class="script-row"><div class="script-label" style="color:var(--amber)">CTA</div><div class="script-text">Link in bio — it's currently on sale</div></div>
+      </div>
+    </div>
+    <div class="script-card">
+      <div class="script-head" style="background:var(--purple)">AI Influencer</div>
+      <div class="script-body">
+        <div class="script-row"><div class="script-label" style="color:var(--purple-mid)">HOOK</div><div class="script-text">This AI character gained 10k followers in 14 days without showing my face</div></div>
+        <div class="script-row"><div class="script-label" style="color:var(--purple-mid)">PROBLEM</div><div class="script-text">Most people think you need to be on camera to build a personal brand</div></div>
+        <div class="script-row"><div class="script-label" style="color:var(--purple-mid)">VALUE</div><div class="script-text">Here's exactly how I set up my AI persona and post daily content that builds trust...</div></div>
+        <div class="script-row"><div class="script-label" style="color:var(--purple-mid)">CTA</div><div class="script-text">Follow for the full breakdown tomorrow</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-label">Same framework, different intent</div>
+    <div class="info-text">The 4-part structure works for all three content types. What changes is the purpose: AI UGC demonstrates what you can create for brands, AI Ads sell a product directly, and AI Influencer content builds your persona's authority and audience.</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     2.5 VIRAL HOOKS
+══════════════════════════════════════════════ -->
+<div id="hooks" class="sec">
+
+  <div class="card">
+    <div class="ct"><span class="dot dr"></span>Lesson 2.5 — Viral Hooks · 20 Formulas</div>
+    <p class="p14">The hook is the single most important part of any video. You have 3 seconds to stop the scroll — everything else is irrelevant if this fails.</p>
+  </div>
+
+  <p class="section-label">Hook types — use a combination for maximum impact</p>
+  <div class="g4" style="margin-bottom:1.5rem">
+    <div class="card" style="margin-bottom:0;padding:.85rem;border-color:var(--coral)">
+      <div style="font-size:13px;font-weight:600;color:var(--coral);margin-bottom:4px">Visual Hook</div>
+      <div class="p13">Interesting frame before any words are spoken. Earnings screenshot, before/after, AI output.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;padding:.85rem;border-color:var(--blue)">
+      <div style="font-size:13px;font-weight:600;color:var(--blue);margin-bottom:4px">Text-On-Screen Hook</div>
+      <div class="p13">Bold text in first 2 sec. Must be mysterious or controversial. "WAIT." / "This changed everything"</div>
+    </div>
+    <div class="card" style="margin-bottom:0;padding:.85rem;border-color:var(--teal)">
+      <div style="font-size:13px;font-weight:600;color:var(--teal);margin-bottom:4px">Audio Hook</div>
+      <div class="p13">Start mid-sentence. Jump straight into action. "...and that is what made me my first €1,000 online."</div>
+    </div>
+    <div class="card" style="margin-bottom:0;padding:.85rem;border-color:var(--purple)">
+      <div style="font-size:13px;font-weight:600;color:var(--purple-mid);margin-bottom:4px">Combined (Strongest)</div>
+      <div class="p13">All three layers together. Visual shock + screen text + intriguing first words. Test all combos.</div>
+    </div>
+  </div>
+
+  <p class="section-label">20 hook formulas — adapt to your niche</p>
+  <div style="overflow-x:auto;margin-bottom:1rem">
+    <table class="hook-table">
+      <thead><tr><th>#</th><th>Hook formula</th><th>Why it works</th></tr></thead>
+      <tbody>
+        <tr><td class="hook-num">1</td><td>POV: you're earning while sleeping with AI content you made in 10 min</td><td>POV + aspirational + specific platform</td></tr>
+        <tr><td class="hook-num">2</td><td>Nobody will tell you this about AI UGC brands</td><td>"Secret knowledge" = FOMO + curiosity</td></tr>
+        <tr><td class="hook-num">3</td><td>From €0 to [X]€ in 30 days with a faceless AI account — here's how</td><td>Specificity + proof of concept + zero-to-hero</td></tr>
+        <tr><td class="hook-num">4</td><td>Stop making AI content the wrong way</td><td>Counter-intuitive — viewer asks "am I doing this wrong?"</td></tr>
+        <tr><td class="hook-num">5</td><td>This AI tool replaced 3 hours of work in 10 minutes — let me show you</td><td>Concrete time contrast + demo promise</td></tr>
+        <tr><td class="hook-num">6</td><td>I tested all TikTok Shop affiliate methods — here's what actually works</td><td>Reviewer authority + insider view</td></tr>
+        <tr><td class="hook-num">7</td><td>The thing I discovered about AI influencer content that changed everything</td><td>Personal transformation + high stakes</td></tr>
+        <tr><td class="hook-num">8</td><td>3 AI tools that 99% of creators don't know — are you one of them?</td><td>Exclusivity + direct viewer challenge</td></tr>
+        <tr><td class="hook-num">9</td><td>I made my first commission on TikTok Shop with ZERO followers</td><td>Zero-audience proof = highly relatable</td></tr>
+        <tr><td class="hook-num">10</td><td>An AI influencer that makes money for me 24/7 — 15 minute setup</td><td>Automation + low barrier = high click intent</td></tr>
+        <tr><td class="hook-num">11</td><td>If I had to start from zero in 2025, this is the EXACT plan I'd follow</td><td>Authority + relevance + complete roadmap</td></tr>
+        <tr><td class="hook-num">12</td><td>This is the income hack no course teaches you</td><td>Anti-education angle + insider knowledge</td></tr>
+        <tr><td class="hook-num">13</td><td>Watch me build an AI influencer account from scratch in real time</td><td>Live-build format = curiosity + transparency</td></tr>
+        <tr><td class="hook-num">14</td><td>I asked ChatGPT to write my TikTok scripts — here are the results</td><td>Experiment format = unpredictable outcome</td></tr>
+        <tr><td class="hook-num">15</td><td>The brand paid me [X]€ for a video I made with AI in 20 minutes</td><td>Earnings reveal + time-value contrast</td></tr>
+        <tr><td class="hook-num">16</td><td>3 reasons your AI ad content is getting zero clicks</td><td>Problem identification = self-diagnosis</td></tr>
+        <tr><td class="hook-num">17</td><td>How I turned one AI persona into recurring monthly income</td><td>Tiny input → big output = irresistible ratio</td></tr>
+        <tr><td class="hook-num">18</td><td>This is why faceless AI accounts are growing faster than personal brands</td><td>Trend explanation + counterintuitive claim</td></tr>
+        <tr><td class="hook-num">19</td><td>I went from 0 to [X] followers in 14 days — no paid ads, no dancing</td><td>Relatable struggle + specific proof</td></tr>
+        <tr><td class="hook-num">20</td><td>The TikTok content strategy that actually works in 2025</td><td>Recency + authority + direct value promise</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-label">How to use these</div>
+    <div class="tip-text">Don't memorise — adapt. Swap the niche, the numbers, and the platform to match your content type. Use 2–3 different formulas per week and track which ones give the highest 3-second retention in your analytics (Lesson 2.8).</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     2.6 CAPTIONS & SEO
+══════════════════════════════════════════════ -->
+<div id="captions" class="sec">
+
+  <div class="card">
+    <div class="ct"><span class="dot da"></span>Lesson 2.6 — Captions & TikTok SEO</div>
+    <p class="p14">Captions aren't an afterthought — TikTok Search indexes them. A great caption extends your reach beyond the For You page into search results.</p>
+  </div>
+
+  <p class="section-label">Caption structure rules</p>
+  <div class="card">
+    <div class="step-list">
+      <div class="step-item"><div class="step-num" style="background:var(--amber)">1</div><div class="step-body"><div class="step-title">Keyword in first 5 words</div><div class="step-desc">TikTok Search indexes the first ~50 characters. Lead with your main keyword — not "Hey everyone!"</div></div></div>
+      <div class="step-item"><div class="step-num" style="background:var(--amber)">2</div><div class="step-body"><div class="step-title">Max 150 visible characters</div><div class="step-desc">Everything important must appear before the "More" cut. Save your CTA for just after the cut.</div></div></div>
+      <div class="step-item"><div class="step-num" style="background:var(--amber)">3</div><div class="step-body"><div class="step-title">One CTA only</div><div class="step-desc">"Follow + comment + link in bio + save" = nothing. Choose one action. One.</div></div></div>
+      <div class="step-item"><div class="step-num" style="background:var(--amber)">4</div><div class="step-body"><div class="step-title">Hashtags at the end</div><div class="step-desc">Hashtags inside text break reading flow. Add them on a new line after the caption.</div></div></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <p class="section-label">5 caption formulas — copy & adapt</p>
+  <div class="g2" style="margin-bottom:1rem">
+    <div>
+      <div class="prompt-card"><div class="prompt-title">Keyword-First</div><div class="prompt-text">TikTok Shop Affiliate for beginners | How I earned my first €100 with zero followers and zero budget</div></div>
+      <div class="prompt-card"><div class="prompt-title">Question</div><div class="prompt-text">Is AI UGC actually worth your time in 2025? My experience after 30 days — I'll tell you everything</div></div>
+      <div class="prompt-card"><div class="prompt-title">List</div><div class="prompt-text">3 things no AI content creator tells you: 1/ ... 2/ ... 3/ ... — full breakdown in the video</div></div>
+    </div>
+    <div>
+      <div class="prompt-card"><div class="prompt-title">Comment CTA</div><div class="prompt-text">Comment 'GUIDE' below and I'll send you the free checklist — works even if you have 0 followers</div></div>
+      <div class="prompt-card"><div class="prompt-title">Story Arc</div><div class="prompt-text">6 months ago I had no idea what AI content was. Today it's my main income. Here's exactly how.</div></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <p class="section-label">Hashtag strategy — 3–5 per video, mixed sizes</p>
+
+  <div class="card">
+    <p class="p14" style="margin-bottom:8px"><strong>Formula:</strong> 1–2 large + 1–2 medium + 1 niche-specific = 5 hashtags max per video. Rotate combinations — same hashtags every time gets flagged as spam.</p>
+    <div class="g2" style="margin-bottom:0">
+      <div>
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.6rem .75rem;margin-bottom:6px">
+          <div style="font-size:11px;font-weight:600;color:var(--gray-mid);margin-bottom:3px">GENERAL REACH</div>
+          <div class="p13">#foryou #foryoupage #fyp #viral #trending</div>
+        </div>
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.6rem .75rem">
+          <div style="font-size:11px;font-weight:600;color:var(--amber);margin-bottom:3px">AI ADS / TIKTOK SHOP</div>
+          <div class="p13">#tiktokmademebuyit #tiktokshopaffiliate #tiktokshop #affiliatemarketing #productreview</div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.6rem .75rem;margin-bottom:6px">
+          <div style="font-size:11px;font-weight:600;color:var(--purple-mid);margin-bottom:3px">AI INFLUENCER</div>
+          <div class="p13">#aitools #artificialintelligence #aigc #contentcreator #aiugc</div>
+        </div>
+        <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.6rem .75rem">
+          <div style="font-size:11px;font-weight:600;color:var(--coral);margin-bottom:3px">AI UGC</div>
+          <div class="p13">#ugccreator #ugccommunity #branddeals #aiugc #ugctips</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     2.7 SCHEDULE & BATCH
+══════════════════════════════════════════════ -->
+<div id="schedule" class="sec">
+
+  <div class="card">
+    <div class="ct"><span class="dot dg"></span>Lesson 2.7 — Posting Schedule & Batch Creation System</div>
+    <p class="p14">Consistency beats creativity. The algorithm rewards accounts that show up every day. This lesson gives you the exact system to make that sustainable.</p>
+  </div>
+
+  <p class="section-label">Posting frequency guide</p>
+  <div class="g3" style="margin-bottom:1.5rem">
+    <div class="card" style="margin-bottom:0;text-align:center;border-color:var(--teal)">
+      <div style="font-size:22px;font-weight:600;color:var(--teal)">1×/day</div>
+      <div style="font-size:13px;font-weight:600;color:var(--gray-dark);margin:4px 0 2px">Beginner Minimum</div>
+      <div class="p13">Sustainable starting point. Hold for 21 days.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;text-align:center;border-color:var(--blue)">
+      <div style="font-size:22px;font-weight:600;color:var(--blue)">2×/day</div>
+      <div style="font-size:13px;font-weight:600;color:var(--gray-dark);margin:4px 0 2px">Growth Mode</div>
+      <div class="p13">After first 2 weeks. Batch enables this.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;text-align:center;border-color:var(--coral)">
+      <div style="font-size:22px;font-weight:600;color:var(--coral)">3×/day</div>
+      <div style="font-size:13px;font-weight:600;color:var(--gray-dark);margin:4px 0 2px">Accelerated Mode</div>
+      <div class="p13">Sprint phase only. Max 2–4 weeks.</div>
+    </div>
+  </div>
+
+  <p class="section-label">Best posting times (CET)</p>
+  <div class="g4" style="margin-bottom:1.5rem">
+    <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.65rem .75rem;text-align:center">
+      <div style="font-size:14px;font-weight:600;color:var(--gray-dark)">07:00–09:00</div>
+      <div style="font-size:11px;font-weight:600;color:var(--teal);margin:3px 0">Morning Commute</div>
+      <div class="p12">Educational & motivational — high intent</div>
+    </div>
+    <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.65rem .75rem;text-align:center">
+      <div style="font-size:14px;font-weight:600;color:var(--gray-dark)">12:00–14:00</div>
+      <div style="font-size:11px;font-weight:600;color:var(--amber);margin:3px 0">Lunch Break</div>
+      <div class="p12">Impulse browsing — product demos perform best</div>
+    </div>
+    <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.65rem .75rem;text-align:center">
+      <div style="font-size:14px;font-weight:600;color:var(--gray-dark)">19:00–21:00</div>
+      <div style="font-size:11px;font-weight:600;color:var(--coral);margin:3px 0">Prime Time</div>
+      <div class="p12">Highest activity — post your main video here</div>
+    </div>
+    <div style="background:var(--gray-bg);border-radius:var(--r-md);padding:.65rem .75rem;text-align:center">
+      <div style="font-size:14px;font-weight:600;color:var(--gray-dark)">22:00–23:30</div>
+      <div style="font-size:11px;font-weight:600;color:var(--purple-mid);margin:3px 0">Late Night</div>
+      <div class="p12">Entertainment & storytelling — high completion</div>
+    </div>
+  </div>
+
+  <p class="section-label">Weekly content map</p>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:1.5rem">
+    <div class="sched-card"><div class="sched-day" style="color:var(--blue)">MON</div><div class="sched-type">Educational</div><div class="sched-desc">How-to — people seek knowledge at week start</div></div>
+    <div class="sched-card"><div class="sched-day" style="color:var(--amber)">TUE</div><div class="sched-type">Product Demo</div><div class="sched-desc">AI Ads day — show product in action</div></div>
+    <div class="sched-card"><div class="sched-day" style="color:var(--teal)">WED</div><div class="sched-type">Behind Scenes</div><div class="sched-desc">AI workflow, process, tool stack demo</div></div>
+    <div class="sched-card"><div class="sched-day" style="color:var(--coral)">THU</div><div class="sched-type">Trend Hijack</div><div class="sched-desc">Trending audio or format — algorithm reward</div></div>
+    <div class="sched-card"><div class="sched-day" style="color:var(--green)">FRI</div><div class="sched-type">Results Reveal</div><div class="sched-desc">Payout, milestone, analytics — high engagement</div></div>
+    <div class="sched-card"><div class="sched-day" style="color:var(--purple-mid)">SAT</div><div class="sched-type">Storytime</div><div class="sched-desc">Personal story — builds trust and connection</div></div>
+    <div class="sched-card"><div class="sched-day" style="color:var(--gray-mid)">SUN</div><div class="sched-type">Q&A / Replies</div><div class="sched-desc">Video replies — community signal for algorithm</div></div>
+  </div>
+
+  <div class="success-box">
+    <div class="success-label">Batch creation method</div>
+    <div class="tip-text">Film 7–10 videos in one session once a week. Use ChatGPT for scripts + CapCut for editing. Schedule via TikTok native scheduler or Metricool. Never film under daily pressure — batch keeps quality consistent.</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     2.8 ANALYTICS & ITERATION
+══════════════════════════════════════════════ -->
+<div id="analytics" class="sec">
+
+  <div class="card">
+    <div class="ct"><span class="dot dgr"></span>Lesson 2.8 — Analytics & Iteration</div>
+    <p class="p14">Data tells you what's working. Without analytics, you're guessing. This lesson teaches you which numbers matter and what to do about them.</p>
+  </div>
+
+  <p class="section-label">Metrics that actually matter</p>
+  <div class="g3" style="margin-bottom:1.5rem">
+    <div class="metric-card" style="border-color:var(--coral)">
+      <div class="metric-value" style="color:var(--coral)">⏱</div>
+      <div class="metric-name">Average Watch Time</div>
+      <div class="metric-desc">Watch >50% = healthy. Watch >80% = repost this format.</div>
+    </div>
+    <div class="metric-card" style="border-color:var(--blue)">
+      <div class="metric-value" style="color:var(--blue)">3s</div>
+      <div class="metric-name">3-Sec Retention Rate</div>
+      <div class="metric-desc">Below 40% = fix your hook. Above 70% = scale this hook.</div>
+    </div>
+    <div class="metric-card" style="border-color:var(--teal)">
+      <div class="metric-value" style="color:var(--teal)">↗</div>
+      <div class="metric-name">Shares per 1000 Views</div>
+      <div class="metric-desc">Shares = quality signal. Aim for 5+ per 1000 views.</div>
+    </div>
+  </div>
+
+  <p class="section-label">What to do with your numbers — decision matrix</p>
+  <div class="card">
+    <div class="step-list">
+      <div class="step-item"><div class="step-num" style="background:var(--red)">!</div><div class="step-body"><div class="step-title">Low 3s retention + Low watch time</div><div class="step-desc">Your hook is failing. Go back to Lesson 2.5. Test a completely different hook formula. Don't tweak — replace.</div></div></div>
+      <div class="step-item"><div class="step-num" style="background:var(--amber)">?</div><div class="step-body"><div class="step-title">High 3s retention + Low watch time</div><div class="step-desc">Hook works but content doesn't deliver. Your value section (8–45 sec) needs faster cuts, better structure, or a stronger payoff. Review Lesson 2.4.</div></div></div>
+      <div class="step-item"><div class="step-num" style="background:var(--teal)">↗</div><div class="step-body"><div class="step-title">High watch time + Low shares</div><div class="step-desc">People watch but don't share. Add a "send this to someone who needs it" CTA or make the content more relatable/emotional. Shares come from identity — "this is so me."</div></div></div>
+      <div class="step-item"><div class="step-num" style="background:var(--green)">✓</div><div class="step-body"><div class="step-title">High retention + High shares</div><div class="step-desc">Winner. Double down on this format. Create 3–5 variations of the same structure, hook style, and topic. This is your template to scale.</div></div></div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <div class="warn-label">The iteration rule</div>
+    <div class="tip-text">Check analytics every 7 days, not every 7 hours. Daily checking creates anxiety and bad decisions. Weekly review creates patterns. Identify your top video each week, understand why it worked, and make more like it.</div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-label">Connects to Level 3</div>
+    <div class="info-text">Once your analytics show consistent retention above 50% and you're posting daily — you're ready for Level 3 (Monetization). The audience is there. Now it's time to turn views into income.</div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     HOMEWORK
+══════════════════════════════════════════════ -->
+<div id="homework" class="sec">
+
+  <div class="card"><div class="ct"><span class="dot dp"></span>Level 2 homework — post every milestone inside the community</div>
+    <p class="p14" style="margin-bottom:12px">Each lesson has a task. Posting inside the community creates accountability pressure — the single biggest predictor of whether students finish or drop off.</p>
+  </div>
+
+  <div class="g2">
+    <div>
+      <div class="hw-box">
+        <div class="hw-title" style="color:var(--purple)">After Lesson 2.1 — Algorithm</div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>Write in community: which algorithm signal surprised you most and why</span></div>
+      </div>
+      <div class="hw-box" style="margin-top:8px">
+        <div class="hw-title" style="color:var(--blue)">After Lesson 2.2 — Niche Setup</div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>Write your niche identity in one sentence using the formula</span></div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>Update your TikTok/IG bio using the template provided</span></div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>Post a screenshot of your updated profile in the community</span></div>
+      </div>
+      <div class="hw-box" style="margin-top:8px">
+        <div class="hw-title" style="color:var(--teal)">After Lessons 2.3 & 2.4 — Setup & Video</div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>Write 3 hooks for your niche using the formulas from Lesson 2.5</span></div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>Write a full video script: Hook → Problem → Value → CTA</span></div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>Film and post your first video — share the link in the community</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="hw-box">
+        <div class="hw-title" style="color:var(--amber)">After Lesson 2.6 — Caption & Hashtags</div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>Write a keyword-first caption for your video</span></div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>Choose your hashtag set for your chosen content type</span></div>
+      </div>
+      <div class="hw-box" style="margin-top:8px">
+        <div class="hw-title" style="color:var(--green)">After Lesson 2.7 — Posting System</div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>Write out your personal weekly posting schedule (days + times)</span></div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>Run a batch creation session — film 5+ videos in one sitting</span></div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>Post commitment: "I will post every day for X days from [date]"</span></div>
+      </div>
+      <div class="hw-box" style="margin-top:8px">
+        <div class="hw-title" style="color:var(--gray-mid)">After Lesson 2.8 — Analytics</div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>After 7 days: post your analytics screenshot to the community</span></div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>Identify your top-performing video and explain why it worked</span></div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span>Write what you will do differently in week 2 based on the data</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level completion checklist -->
+  <div style="background:rgba(124,111,247,0.1);border:0.5px solid rgba(124,111,247,0.25);border-radius:var(--r-lg);padding:1rem 1.25rem;margin-top:1rem">
+    <div style="font-size:13px;font-weight:600;color:var(--purple-mid);margin-bottom:8px">Level 2 completion checklist — before moving to Level 3</div>
+    <div class="g2">
+      <div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span class="p13">At least 7 videos posted (1 full week of consistency)</span></div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span class="p13">Analytics screenshot shared — retention + reach from week 1</span></div>
+      </div>
+      <div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span class="p13">Top video identified — you can explain why it performed better</span></div>
+        <div class="hw-item"><input type="checkbox" class="hw-cb"><span class="p13">Niche identity confirmed in community — your 1-sentence positioning</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bridge to Level 3 -->
+  <div class="bridge-banner">
+    <div class="bridge-title">Level 2 complete — you have the audience system. Now it's time to monetize.</div>
+    <div class="bridge-sub">Next: Level 3 — Monetization → Turn your AI UGC into brand deals, your AI Ads into affiliate commissions, and your AI Influencer audience into product sales.<br><br><span style="color:var(--gray-light)">Creation — Distribution — Money</span></div>
+  </div>
+
+</div>
+
+</div><!-- end wrap -->
+
+<script>
+function sw(id,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  el.classList.add('on');
+}
+function tog(el){
+  const b=el.querySelector('.acc-body'),a=el.querySelector('.acc-arrow');
+  b.classList.toggle('open');a.classList.toggle('open');
+}
+</script>
+</body>
+</html>
